@@ -323,13 +323,23 @@ export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}
       <div className="bq" ref={rootRef}>
         <div className="bq-meta" ref={metaRef} />
         <div className="bq-done" role="status">
-          <h2 ref={headRef} tabIndex={-1}>Thank you! Your {cfg.label} plan is in.</h2>
-          <p>Haven&apos;t scheduled your free in-home visit yet? Please call us at <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>. Already scheduled? We&apos;ll use your picks to prepare for it.</p>
+          <div className="bq-done-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+          <h2 ref={headRef} tabIndex={-1}>Thank you{pdfName ? `, ${pdfName.split(" ")[0]}` : ""}!</h2>
+          <p className="bq-done-lead">Your {cfg.label} wish list is in. We&apos;re excited to help you plan it.</p>
+          <ol className="bq-next-steps">
+            <li><strong>We review your answers.</strong><span>Our team goes through everything you shared so we come prepared.</span></li>
+            <li><strong>We reach out to you.</strong><span>Expect a call or text from Palm Beach Renovations shortly to set up your free in-home visit.</span></li>
+            <li><strong>You get your estimate.</strong><span>We measure, talk through your ideas, and give you a clear, accurate estimate.</span></li>
+          </ol>
+          <p className="bq-done-call">Want to talk sooner? Call us at <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
           <p><button type="button" className="btn btn-gold bq-pdf" onClick={savePdf} disabled={pdfBusy}>{pdfBusy ? "Preparing your PDF…" : "Download your wish list (PDF)"}</button></p>
-          <ul className="bq-summary">
-            {rows.map((r) => (<li key={r.id}><span>{r.title}</span><strong>{r.text}{r.note ? ` (Note: ${r.note})` : ""}</strong></li>))}
-            {basicRows.map((r) => (<li key={r.k}><span>{r.k}</span><strong>{r.v}</strong></li>))}
-          </ul>
+          <details className="bq-done-details">
+            <summary>See your answers</summary>
+            <ul className="bq-summary">
+              {rows.map((r) => (<li key={r.id}><span>{r.title}</span><strong>{r.text}{r.note ? ` (Note: ${r.note})` : ""}</strong></li>))}
+              {basicRows.map((r) => (<li key={r.k}><span>{r.k}</span><strong>{r.v}</strong></li>))}
+            </ul>
+          </details>
         </div>
       </div>
     );
