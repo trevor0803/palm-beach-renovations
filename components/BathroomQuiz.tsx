@@ -101,6 +101,7 @@ function Choice({ label, sub, selected, onPick, multi }: { label: string; sub?: 
 export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}) {
   const cfg = CFG[kind];
   const { sections, basics, EXCLUSIVE, CONTACT_TIMES, AREAS, INTRO, AFTER_AREAS, OUTRO } = cfg.data;
+  const LINEAR = Boolean((cfg.data as { LINEAR?: boolean }).LINEAR);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -143,7 +144,7 @@ export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}
     (!!gr.hideWhen && (answers[gr.hideWhen.group] || []).some((x) => gr.hideWhen!.ids.includes(x))) ||
     (!!gr.showOnlyWhen && !(answers[gr.showOnlyWhen.group] || []).some((x) => gr.showOnlyWhen!.ids.includes(x)));
   const questionOf = (gr: Group) => (gr.askWhen && (answers[gr.askWhen.group] || []).includes(gr.askWhen.id) ? gr.askWhen.q : gr.q);
-  const picked = answers["areas"] || [];
+  const picked = LINEAR ? ["all"] : answers["areas"] || [];
   const areaOf = (gid: string) => AREAS.find((a) => a.groups.includes(gid))?.id;
   const chosen = (gr: Group) => picked.includes(areaOf(gr.id) || "");
   const visibleOf = (s: (typeof sections)[number]) => s.groups.filter((gr) => chosen(gr) && !hidden(gr));
@@ -157,7 +158,7 @@ export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}
   const pages: Page[] = [];
   const basicById = (id: string) => basics.find((b) => b.id === id)!;
   INTRO.forEach((id) => pages.push({ kind: "basic", b: basicById(id) }));
-  pages.push({ kind: "areas" });
+  if (!LINEAR) pages.push({ kind: "areas" });
   AFTER_AREAS.forEach((id) => pages.push({ kind: "basic", b: basicById(id) }));
   sections.forEach((s, si) => {
     const vis = visibleOf(s);
@@ -193,7 +194,7 @@ export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}
       .map((o) => {
         if (o.id === "other") {
           const t = (others[id] || "").trim().replace(/\s+/g, " ");
-          return t ? `Something else: "${t}"` : "Something else";
+          return t ? `${o.label}: "${t}"` : o.label;
         }
         const exact = id === "room" ? (others["room-exact"] || "").trim().replace(/\s+/g, " ") : "";
         return (withTier && o.tier ? `${o.label} (Tier ${o.tier})` : o.label) + (exact ? ` (exact size: ${exact})` : "");
@@ -398,13 +399,13 @@ export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}
               {renderOpts(gr, look[sec.id].icon)}
               {(answers[gr.id] || []).includes("other") && (
                 <label className="bq-other">
-                  <span>What do you have in mind?</span>
+                  <span>{gr.id === "finish-date" ? "What date?" : "What do you have in mind?"}</span>
                   <input
                     type="text"
                     maxLength={120}
                     value={others[gr.id] || ""}
                     onChange={(e) => setOthers((o) => ({ ...o, [gr.id]: e.target.value }))}
-                    placeholder="Describe it in a few words"
+                    placeholder={gr.id === "finish-date" ? "Example: March 15" : "Describe it in a few words"}
                   />
                 </label>
               )}
@@ -493,13 +494,13 @@ export default function BathroomQuiz({ kind = "bathroom" }: { kind?: Kind } = {}
                   <button type="button" className="bq-edit" onClick={() => go(firstPageOf(r.idx) >= 0 ? firstPageOf(r.idx) : areasIdx)}>Edit</button>
                 </li>
               ))}
-              <li>
+              {basicRows.length > 0 && (<li>
                 <div>
                   <strong>Quick details</strong>
                   <span>{basicRows.map((b) => `${b.k}: ${b.v}`).join(" · ")}</span>
                 </div>
                 <button type="button" className="bq-edit" onClick={() => go(outroIdx)}>Edit</button>
-              </li>
+              </li>)}
             </ul>
           </section>
 
