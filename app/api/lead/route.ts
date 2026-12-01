@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { upsertContact, createContactNote } from "@/lib/ghl";
+import { upsertContact, createContactNote, moveToFormCompleted } from "@/lib/ghl";
 import { sendCapiEvent } from "@/lib/capi";
 
 export const dynamic = "force-dynamic";
@@ -47,6 +47,16 @@ export async function POST(req: Request) {
       source,
     });
     console.log("[lead] UPSERT ok", { contactId: contact.id, source, tag, loc: (process.env.GHL_LOCATION_ID || "").slice(-6) });
+
+    // Opportunity in the Kitchen + Bath pipeline at Form Completed (never blocks the lead)
+    if (contact.id) {
+      try {
+        const oppId = await moveToFormCompleted(contact.id, `${projectType || "Estimate request"} - ${`${firstName} ${lastName}`.trim() || "Website Lead"}`);
+        console.log("[lead] OPPORTUNITY ok", { contactId: contact.id, oppId });
+      } catch (e) {
+        console.error("[lead] OPPORTUNITY failed", (e as Error).message);
+      }
+    }
 
     // Project details → a clean, readable note on the contact
     const noteLines = [
