@@ -6,7 +6,7 @@ import BathroomQuiz from "@/components/BathroomQuiz";
 // A paid-traffic funnel, not a search landing page: noindex, not in the sitemap, not linked from the site.
 export const metadata: Metadata = {
   title: { absolute: "Bathroom Wish List | Palm Beach Renovations" },
-  description: "Check off what you want, pick your favorites, and get a free bathroom remodel estimate in Palm Beach and Martin County.",
+  description: "Answer a few quick questions and get a free bathroom remodel estimate in Palm Beach and Martin County.",
   alternates: { canonical: `${site.domain}/bathroom-estimate` },
   robots: { index: false, follow: false },
 };
@@ -20,7 +20,7 @@ export default function BathroomEstimatePage() {
         <div className="container bq-hero-inner">
           <p className="bq-eyebrow">Palm Beach Renovations · Bathroom Collection</p>
           <h1>Design your <em>dream bathroom</em></h1>
-          <p className="bq-hero-sub">Tap your favorites in about 3 minutes. No prices, no pressure. We turn your picks into a free, accurate estimate.</p>
+          <p className="bq-hero-sub">Answer a few quick questions in about 2 minutes. No pressure. We turn your answers into a free, accurate estimate.</p>
           <ul className="bq-hero-points">
             <li>Free estimate</li>
             <li>Licensed &amp; insured</li>
