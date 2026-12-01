@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const choices = [
-  { href: "/kitchen-estimate", label: "Kitchen Remodeling", src: "/img/lander/kitchen-full.jpg", alt: "Finished kitchen remodel by Palm Beach Renovations" },
+  { href: "/kitchen-estimate", label: "Kitchen Remodeling", src: "/img/lander/estimate-kitchen.jpg", alt: "Finished kitchen remodel by Palm Beach Renovations" },
   { href: "/bathroom-estimate", label: "Bathroom Remodeling", src: "/img/lander/hero-bathroom.jpg", alt: "Finished bathroom remodel by Palm Beach Renovations" },
 ];
 
