@@ -33,6 +33,64 @@ export type BlogPost = {
 
 export const BLOG_POSTS = [
   {
+    slug: "home-remodeling-west-palm-beach",
+    title: "What Home Remodeling Looks Like in West Palm Beach",
+    description:
+      "A practical guide to home remodeling in West Palm Beach, covering city permits, historic district review, and what older homes often reveal underneath.",
+    category: "Permits",
+    publishedAt: "2026-12-04",
+    updatedAt: "2026-12-04",
+    intro:
+      "Search for home remodeling in West Palm Beach and most of what comes up is a franchise page that lists the same services for every city on its map: kitchen, bath, whole-home, repeat. West Palm Beach has its own Building Division, its own permit review process, and several neighborhoods where a remodel has to clear a historic board before it ever reaches the permit desk. Here is what actually changes when the project is in this city specifically, not a generic template.",
+    sections: [
+      {
+        heading: "What home remodeling covers here",
+        paragraphs: [
+          "In West Palm Beach, home remodeling usually falls into one of a few buckets: a kitchen or bathroom renovation that stays inside the existing walls, a remodel that moves walls or adds square footage, or a whole-home renovation that touches several rooms, systems, and sometimes the roof or exterior at the same time.",
+          "The scope matters because it decides which permits apply and whether the project has to be reviewed for anything beyond building code, including zoning and, in some parts of the city, historic preservation rules. A homeowner planning a kitchen remodel in a 1950s Flamingo Park bungalow is working through a different set of reviews than someone doing the same kitchen in a newer house west of the city core, even though the construction itself looks similar.",
+        ],
+      },
+      {
+        heading: "Permits and what the Building Division reviews",
+        paragraphs: [
+          "Most remodeling work that changes plumbing, electrical, structural framing, or the footprint of the house requires a permit from the City of West Palm Beach Building Division. A cosmetic update, like new cabinets and countertops with no change to plumbing or wiring, may not need one, but anything that moves a sink, relocates an outlet, or opens a wall usually does.",
+          "Review times depend on the scope of the project, whether the submission is complete, and current volume at the Building Division, so it is worth checking the city's own permit information directly rather than relying on a general estimate. Submitting a complete plan set the first time, rather than piecing it together after a reviewer asks for missing items, is generally what keeps a project from sitting in the queue longer than it needs to.",
+          "Homeowners can act as their own permit holder in some cases through an owner-builder permit, but that path puts the compliance responsibility, and the liability if something goes wrong, on the homeowner rather than a licensed contractor. It is worth understanding what that trade-off means before deciding to self-permit a project.",
+        ],
+      },
+      {
+        heading: "Historic districts and the Certificate of Appropriateness",
+        paragraphs: [
+          "West Palm Beach has several designated historic districts, including neighborhoods like El Cid, Flamingo Park, and Northwood, where exterior changes to a home are reviewed by the city's Historic Preservation Board before a building permit can move forward. That review generally results in a Certificate of Appropriateness, and it typically applies to anything visible from the street: window replacement, additions, roof changes, exterior paint in some cases, and new structures on the lot.",
+          "This step comes before the permit, not alongside it, so a homeowner in one of these districts who plans to add a window, build out a side addition, or change the roofline should expect that approval to happen first. Interior-only work that does not change the exterior typically does not trigger the same historic review, but it is worth confirming that with the city for any specific project rather than assuming.",
+          "This is also where a generic remodeling template falls short. A contractor who has never worked through a Certificate of Appropriateness application may not know what documentation the Historic Preservation Board expects, and that can turn a straightforward addition into a stalled one.",
+        ],
+      },
+      {
+        heading: "What tends to surface in West Palm Beach's older housing stock",
+        paragraphs: [
+          "Once walls and ceilings open up in an older West Palm Beach home, a few things show up often enough to plan for. Electrical systems from earlier decades may not meet current code, and some homes still have outdated wiring types that an electrician will flag during a remodel. Galvanized or older cast iron plumbing can be reaching the end of its useful life and may need partial or full replacement rather than a simple reconnection.",
+          "Prior renovations done without permits are another common find, whether that is a wall moved without an inspection, a bathroom plumbed without the right venting, or framing modified in a way that was never reviewed. Bringing that work up to current code as part of the new remodel is common, and it is one of the reasons older-home remodels can take longer and cost more than the original estimate once the walls are open.",
+          "Termite damage, moisture intrusion around older window and door openings, and settling or shifting in original framing are also worth a contractor's attention early, since they affect both the permit drawings and the sequence of the work.",
+        ],
+      },
+      {
+        heading: "A realistic whole-home remodel timeline",
+        paragraphs: [
+          "A whole-home remodel generally moves through design, permit submission and review, any required historic board approval, construction, and final inspection, in that order, and each stage depends on the one before it. Design and plan preparation happen before anything is submitted to the city, since the Building Division is reviewing finished plans, not concepts.",
+          "If the home is in a historic district, the Certificate of Appropriateness review adds a step before the permit application can be submitted, which is worth building into the schedule from the start rather than treating it as a surprise delay. Once the permit is issued, construction proceeds with inspections at the stages the permit requires, and the project closes out with a final inspection that confirms the completed work matches the approved plans.",
+        ],
+      },
+      {
+        heading: "Choosing a contractor who knows the city's process",
+        paragraphs: [
+          "Because West Palm Beach runs its own Building Division and its own historic preservation review, a contractor's familiarity with those specific processes is worth asking about directly. A contractor who has pulled permits in this city before and, if relevant, submitted Certificate of Appropriateness applications in its historic districts, is less likely to hit avoidable delays than one applying a process built for a different jurisdiction.",
+          "It is reasonable to ask a prospective contractor how they typically document plans for the city's review, how they handle older-home surprises once walls open, and whether they have worked in the specific neighborhood where the remodel is happening. Those answers say more about how smoothly a West Palm Beach remodel will go than a generic list of services ever will.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "home-renovation-royal-palm-beach",
     title: "What Makes a Royal Palm Beach Renovation Different",
     description:
