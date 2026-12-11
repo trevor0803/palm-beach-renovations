@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { guides, getGuide, type Block } from "@/lib/guides";
+import { guides, getGuide, type Block, type Guide } from "@/lib/guides";
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
@@ -83,7 +83,20 @@ export default async function GuidePage({
   const g = getGuide(slug);
   if (!g) notFound();
 
-  const related = (g.related ?? []).map((s) => getGuide(s)).filter(Boolean);
+  // Internal links: the guide's hand-picked related guides first, then the
+  // newest guides, so every guide MAT Factory publishes is linked from every
+  // other guide the moment it goes live (Google finds new pages through links).
+  const declared = (g.related ?? [])
+    .map((s) => getGuide(s))
+    .filter((x): x is Guide => Boolean(x));
+  const newest = [...guides]
+    .filter((x) => x.slug !== g.slug)
+    .sort((a, b) => b.published.localeCompare(a.published))
+    .slice(0, 3);
+  const related: Guide[] = [];
+  for (const x of [...declared, ...newest]) {
+    if (x.slug !== g.slug && !related.some((r) => r.slug === x.slug)) related.push(x);
+  }
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -151,14 +164,14 @@ export default async function GuidePage({
           <div className="container section">
             <h2 className="center">Keep reading</h2>
             <div className="guide-grid">
-              {related.map((r) => (
-                <article key={r!.slug} className="guide-card">
+              {related.slice(0, 5).map((r) => (
+                <article key={r.slug} className="guide-card">
                   <div className="guide-card-body">
-                    <p className="guide-meta">{r!.readingMinutes} min read</p>
+                    <p className="guide-meta">{r.readingMinutes} min read</p>
                     <h3>
-                      <Link href={`/guides/${r!.slug}`}>{r!.title}</Link>
+                      <Link href={`/guides/${r.slug}`}>{r.title}</Link>
                     </h3>
-                    <p>{r!.summary}</p>
+                    <p>{r.summary}</p>
                   </div>
                 </article>
               ))}
