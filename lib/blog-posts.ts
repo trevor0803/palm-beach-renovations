@@ -33,6 +33,62 @@ export type BlogPost = {
 
 export const BLOG_POSTS = [
   {
+    slug: "vetting-high-end-contractor-palm-beach-gardens",
+    title: "Vetting a Luxury Remodeler in Palm Beach Gardens",
+    description:
+      "How to vet a high-end remodeling contractor in Palm Beach Gardens, including city permits, HOA and ARC approval, and contract red flags.",
+    category: "Planning",
+    publishedAt: "2026-12-11",
+    updatedAt: "2026-12-11",
+    intro:
+      "Search for a high-end remodeling contractor in Palm Beach Gardens and most of the results are landing pages built for every golf community in the county, each one repeating the same claims about craftsmanship and experience without saying much about how the work actually gets approved here. Palm Beach Gardens has its own permit desk and a cluster of gated communities with their own architectural review boards, and a contractor who has not worked through both knows less than the page makes it sound. Here is what to check before signing anything.",
+    sections: [
+      {
+        heading: "Why vetting looks different in PGA National, BallenIsles, Old Palm, and Mirasol",
+        paragraphs: [
+          "A high-end remodel in a gated Palm Beach Gardens community is rarely just a construction project. Communities like PGA National, BallenIsles, Old Palm, and Mirasol each have their own architectural review committee, their own rules about construction hours, dumpster placement, contractor parking, and sometimes a required deposit held against damage to common areas. A contractor who has never pulled a permit in one of these communities may not know that the city permit is only half the approval chain.",
+          "This matters more on a kitchen gut or whole-home renovation than it does on a small repair, because the bigger the scope, the more likely the work touches something the HOA or ARC has an opinion about: exterior sightlines, window lines, roof tile changes, even the color of a new garage door. Vetting a contractor here means asking specifically about that second layer of approval, not just the city or county permit.",
+        ],
+      },
+      {
+        heading: "Step 1: confirm the license and insurance before anything else",
+        paragraphs: [
+          "Before any conversation about design or budget, confirm that the contractor holds an active Florida license appropriate to the scope of work, and ask for proof of general liability and workers compensation coverage. A homeowner can check license status directly through the state's licensing portal rather than taking a contractor's word or a website badge at face value.",
+          "This step is the same everywhere in the state, but it matters more on a high-end project because the dollar amounts and the potential for a dispute are larger. Ask for the license number in writing and confirm it matches the entity that will actually sign the contract, not just a parent brand name used for marketing.",
+        ],
+      },
+      {
+        heading: "Step 2: understand Palm Beach Gardens' two permit paths",
+        paragraphs: [
+          "One detail that generic landing pages skip entirely: not every Palm Beach Gardens address pulls its permit from the same office. The City of Palm Beach Gardens Building Division, based at 10500 N Military Trail, handles building and permitting for addresses inside city limits. Some communities that use a Palm Beach Gardens mailing address, however, sit in unincorporated Palm Beach County and fall under the county's building department instead.",
+          "A contractor who regularly works in the area should be able to tell you, before the contract is signed, which office will review the plans for your specific address. If they cannot answer that question confidently, that is worth noting. Getting this wrong does not just cause delay, it can mean a plan set submitted to the wrong jurisdiction has to be redone for the correct one.",
+        ],
+      },
+      {
+        heading: "Step 3: ask about HOA and ARC coordination directly",
+        paragraphs: [
+          "For a home inside PGA National, BallenIsles, Old Palm, Mirasol, or any other community with an architectural review process, ask the contractor directly how they plan to handle that approval alongside the city or county permit. Some communities require ARC approval before a building permit application can even be submitted, which means the sequence matters as much as the paperwork itself.",
+          "Ask what documentation the ARC typically wants, how long that community's review has historically taken, and whether the contractor will attend or support that meeting. A contractor experienced in these communities should be able to describe the process in some detail rather than treating it as an afterthought the homeowner has to manage alone.",
+        ],
+      },
+      {
+        heading: "Step 4: what a high-end contract should spell out",
+        paragraphs: [
+          "A basic remodeling contract covers scope, price, and a rough timeline. A contract for a high-end kitchen or whole-home renovation in a gated community should go further: it should name the specific permit jurisdiction, note any HOA or ARC approval the contractor is responsible for obtaining or supporting, and spell out who pays for community-required deposits, insurance certificates, or contractor registration fees some associations charge.",
+          "It should also include a payment schedule tied to completed phases of work rather than calendar dates, an allowance structure for high-end finishes like natural stone or custom cabinetry where exact material costs are not yet known, and a change-order process in writing. Ask to see a sample schedule from a past project of similar scope, not a verbal estimate, so you can compare how the contractor actually sequences design, permitting, ARC review, and construction.",
+        ],
+      },
+      {
+        heading: "Red flags and a final checklist",
+        paragraphs: [
+          "Be cautious of a contractor who cannot name which office issues the permit for your address, who treats HOA or ARC approval as something you will handle on your own, or who pushes for a large upfront deposit before any plans are drawn. Vague language about license status, reluctance to provide a license number in writing, and a contract that lists a lump sum with no phase-based payment schedule are also worth questioning.",
+          "Before signing, confirm the active Florida license and insurance, ask which jurisdiction (city or county) reviews your specific address, get a clear description of how HOA or ARC approval will be sequenced with the permit, and request a written contract with a phased payment schedule and allowance line items for high-end finishes.",
+          "When comparing bids for a luxury kitchen or whole-home project, do not just compare the bottom line. Compare what each contractor includes for permitting and HOA coordination, how specific the allowances are for stone, cabinetry, and fixtures, and whether the schedule accounts for the community's own review timeline. The lowest bid that leaves out ARC coordination or uses vague allowances often costs more once those gaps surface mid-project.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "home-remodeling-west-palm-beach",
     title: "What Home Remodeling Looks Like in West Palm Beach",
     description:
