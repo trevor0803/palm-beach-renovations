@@ -10,8 +10,8 @@ import { TIERS, type Group, type Opt } from "@/lib/bathroomQuiz";
 
 type Kind = "bathroom" | "kitchen";
 const CFG = {
-  bathroom: { data: bathData, noun: "Bathroom", label: "bathroom", projectType: "Bathroom Remodeling", source: "website-bathroom-quiz", tag: "bathroom-quiz", track: "bathroom_quiz" },
-  kitchen: { data: kitchenData, noun: "Kitchen", label: "kitchen", projectType: "Kitchen Remodeling", source: "website-kitchen-quiz", tag: "kitchen-quiz", track: "kitchen_quiz" },
+  bathroom: { data: bathData, noun: "Bathroom", label: "bathroom", projectType: "Bathroom Remodeling", source: "website-bathroom-quiz", tag: "bathroom estimate", track: "bathroom_quiz" },
+  kitchen: { data: kitchenData, noun: "Kitchen", label: "kitchen", projectType: "Kitchen Remodeling", source: "website-kitchen-quiz", tag: "kitchen estimate", track: "kitchen_quiz" },
 } as const;
 
 type Answers = Record<string, string[]>;

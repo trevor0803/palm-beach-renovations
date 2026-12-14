@@ -22,6 +22,7 @@ export async function upsertContact({
   source,
   city,
   postalCode,
+  customFields,
 }: {
   firstName?: string;
   lastName?: string;
@@ -31,6 +32,7 @@ export async function upsertContact({
   source?: string;
   city?: string;
   postalCode?: string;
+  customFields?: { id: string; field_value: string }[];
 }) {
   const res = await fetch(`${BASE}/contacts/upsert`, {
     method: "POST",
@@ -45,6 +47,7 @@ export async function upsertContact({
       ...(city ? { city } : {}),
       ...(postalCode ? { postalCode } : {}),
       ...(source ? { source } : {}),
+      ...(customFields?.length ? { customFields } : {}),
     }),
   });
   const data = await res.json();
@@ -52,12 +55,14 @@ export async function upsertContact({
   return data.contact || data;
 }
 
-// ---- Opportunity: Kitchen + Bath pipeline, "Form Completed" stage ----
-// Looked up by name (override with GHL_PIPELINE_ID + GHL_FORM_COMPLETED_STAGE_ID) and cached per server instance.
+// ---- Opportunity: Kitchen + Bath pipeline, "New Lead" stage ----
+// Looked up by name (override with GHL_PIPELINE_ID + GHL_NEW_LEAD_STAGE_ID) and cached per server instance.
+// The site never moves an existing card: staff move cards by hand, and moving a card
+// out of New Lead stops the SMS follow-up in GHL.
 type GhlStage = { id: string; name: string };
-let stageCache: { pipelineId: string; stageId: string; order: string[] } | null = null;
+let stageCache: { pipelineId: string; stageId: string } | null = null;
 
-async function formCompletedStage() {
+async function newLeadStage() {
   if (stageCache) return stageCache;
   const res = await fetch(`${BASE}/opportunities/pipelines?locationId=${process.env.GHL_LOCATION_ID}`, { headers: headers() });
   const data = await res.json();
@@ -66,26 +71,20 @@ async function formCompletedStage() {
   const forced = process.env.GHL_PIPELINE_ID ? pipelines.find((p) => p.id === process.env.GHL_PIPELINE_ID) : undefined;
   const pipe = forced || pipelines.find((p) => /kitchen/i.test(p.name) && /bath/i.test(p.name));
   if (!pipe) throw new Error(`GHL pipeline not found. Pipelines: ${pipelines.map((p) => p.name).join(", ")}`);
-  const stage = pipe.stages.find((s) => s.id === process.env.GHL_FORM_COMPLETED_STAGE_ID) || pipe.stages.find((s) => /form.*complet/i.test(s.name));
+  const stage = pipe.stages.find((s) => s.id === process.env.GHL_NEW_LEAD_STAGE_ID) || pipe.stages.find((s) => /new\s*lead/i.test(s.name));
   if (!stage) throw new Error(`GHL stage not found in "${pipe.name}". Stages: ${pipe.stages.map((s) => s.name).join(", ")}`);
-  stageCache = { pipelineId: pipe.id, stageId: stage.id, order: pipe.stages.map((s) => s.id) };
+  stageCache = { pipelineId: pipe.id, stageId: stage.id };
   return stageCache;
 }
 
-// Creates the opportunity at Form Completed, or moves an existing one forward to it (never backward).
-export async function moveToFormCompleted(contactId: string, name: string) {
+// Creates the opportunity at New Lead only if the contact has no Kitchen + Bath card yet.
+// An existing card is left exactly where it is.
+export async function ensureNewLeadOpportunity(contactId: string, name: string) {
   const loc = process.env.GHL_LOCATION_ID;
-  const { pipelineId, stageId, order } = await formCompletedStage();
+  const { pipelineId, stageId } = await newLeadStage();
   const found = await fetch(`${BASE}/opportunities/search?location_id=${loc}&contact_id=${contactId}&pipeline_id=${pipelineId}`, { headers: headers() });
-  const list = found.ok ? ((await found.json()).opportunities as { id: string; pipelineStageId?: string; status?: string }[]) || [] : [];
-  const open = list.find((o) => o.status === "open") || list[0];
-  if (open) {
-    const cur = order.indexOf(open.pipelineStageId || "");
-    if (cur !== -1 && cur >= order.indexOf(stageId)) return open.id;
-    const up = await fetch(`${BASE}/opportunities/${open.id}`, { method: "PUT", headers: headers(), body: JSON.stringify({ pipelineStageId: stageId }) });
-    if (!up.ok) throw new Error(`GHL opportunity update ${up.status}: ${(await up.text()).slice(0, 200)}`);
-    return open.id;
-  }
+  const list = found.ok ? ((await found.json()).opportunities as { id: string }[]) || [] : [];
+  if (list.length) return list[0].id;
   const res = await fetch(`${BASE}/opportunities/`, {
     method: "POST",
     headers: headers(),
