@@ -33,6 +33,61 @@ export type BlogPost = {
 
 export const BLOG_POSTS = [
   {
+    slug: "budget-kitchen-remodel-permits-west-palm-beach",
+    title: "What a Budget Kitchen Remodel Can Really Include",
+    description:
+      "A realistic look at what a budget kitchen remodel can include in West Palm Beach once permit triggers for plumbing, electrical, and layout are factored in.",
+    category: "Kitchens",
+    publishedAt: "2026-12-18",
+    updatedAt: "2026-12-18",
+    intro:
+      "Search for a budget kitchen remodel in Palm Beach County and you will find a dozen articles with dollar ranges that do not agree with each other, and almost none of them explain the thing that actually determines whether your project stays affordable. It is not the countertop you pick or the brand of faucet. It is whether your scope changes the plumbing, the electrical, or the layout, because any of those moves bring a permit into the picture, and a permit changes the timeline and the budget in ways a surface-level refresh never does.",
+    sections: [
+      {
+        heading: "What budget actually means for a kitchen in West Palm Beach",
+        paragraphs: [
+          "A budget kitchen remodel, in practical terms, is a project that works within the existing footprint. The sink stays where the sink is. The range stays where the range is. The wall between the kitchen and the dining room stays standing. What changes is the surface layer: cabinet fronts or new cabinet boxes in the same locations, new countertops, new backsplash, new flooring, updated lighting fixtures on existing circuits, and new appliances that drop into the same openings as the old ones.",
+          "A mid-range remodel usually starts moving things. Maybe the sink shifts a few feet to open up a window view, maybe a wall comes down to connect the kitchen to a living space, maybe an island gets added with its own outlets and task lighting. Those moves are not wrong, they are just a different category of project, with a different permit path and a different budget conversation. Confusing the two is where a lot of homeowners get a quote that does not match what they pictured.",
+        ],
+      },
+      {
+        heading: "The one decision that changes everything: plumbing and electrical in place",
+        paragraphs: [
+          "If there is a single scope decision that keeps a kitchen remodel in the budget tier, it is leaving the plumbing and electrical rough-in exactly where it already is. Replacing a faucet, a disposal, or a dishwasher at the same location is a like-for-like swap. Moving the sink to a new wall, adding a second sink, relocating the dishwasher, or adding new circuits for an island means a licensed plumber or electrician is now doing work that falls under permit review.",
+          "This is not a reason to avoid those moves if they genuinely improve the kitchen. It is a reason to decide on purpose, early, whether that move is worth what it adds to the project in both cost and time before the permit is pulled and a date on the calendar depends on it. A contractor who is upfront about this trade-off before the contract is signed is doing you a favor.",
+        ],
+      },
+      {
+        heading: "What Palm Beach County permit rules mean for cabinets and layout changes",
+        paragraphs: [
+          "Palm Beach County, like most jurisdictions in Florida, generally does not require a permit for cosmetic work: new cabinet doors, refacing existing cabinet boxes, new countertops, backsplash tile, flooring, and paint. The line gets crossed once the project involves new plumbing lines, new or relocated electrical circuits, structural changes such as removing a wall, or in some cases new cabinetry installed in a new configuration that affects those systems.",
+          "Because the exact threshold depends on the specific scope and the condominium, HOA, or municipal layer that may apply on top of the county's own rules, the only reliable way to know for certain is to ask the Palm Beach County Building Division, or the city building department if your address falls inside city limits rather than unincorporated county, before work starts. A contractor experienced in West Palm Beach kitchens should already know which office reviews your address and should be willing to confirm scope and permit status with you in writing rather than assuming.",
+        ],
+      },
+      {
+        heading: "Where a smart budget actually goes, and where it shouldn't",
+        paragraphs: [
+          "Once the plumbing and electrical stay put, the available budget has somewhere useful to go. Cabinet refacing or semi-custom boxes in the existing footprint, a durable countertop material, updated hardware, and new lighting fixtures on existing switches all deliver a visibly different kitchen without touching the systems that trigger a permit review.",
+          "Where a tight budget should not go is into skipping steps that protect the home. Waterproofing details behind a new backsplash, proper support for a heavier countertop material, and code-compliant electrical connections for new appliances are not places to cut corners just because the rest of the project is cosmetic. A budget remodel done correctly still respects the parts of the kitchen that fail expensively if they are done poorly.",
+        ],
+      },
+      {
+        heading: "Phasing the project if you can't do it all at once",
+        paragraphs: [
+          "Not every homeowner can fund cabinets, countertops, flooring, and appliances in one pass, and a phased approach is a legitimate way to spread the cost over time. The order that tends to work best is cabinets and countertops first, since those define the layout everything else responds to, followed by flooring, then lighting and hardware updates, with appliances timed to whichever phase makes sense for the household.",
+          "The one caution with phasing is to decide the final layout up front, even if you are not building it all at once. Choosing a countertop profile or cabinet configuration that assumes a future sink relocation, then installing it before that move happens, usually means redoing work later instead of building toward it.",
+        ],
+      },
+      {
+        heading: "When a budget plan quietly turns into a bigger project",
+        paragraphs: [
+          "The most common way a budget kitchen remodel grows is not a dramatic decision, it is a series of small ones. A homeowner decides the sink really should move a few feet, then decides the island needs its own outlet, then decides the wall between the kitchen and the dining room really should come down while the contractor is already there. Each one is reasonable on its own. Together they move the project out of the budget tier and into a scope that needs a permit, a longer timeline, and a different number.",
+          "The fix is not to avoid those changes, it is to name them clearly before the work starts. If you are shopping for a kitchen remodel at a budget price in West Palm Beach, ask any contractor you are considering to walk through your specific wish list and tell you, line by line, which items keep the project in the budget category and which ones move it into permit territory. That conversation, more than any price range you find online, is what actually tells you what your project will cost.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "vetting-high-end-contractor-palm-beach-gardens",
     title: "Vetting a Luxury Remodeler in Palm Beach Gardens",
     description:
