@@ -33,6 +33,63 @@ export type BlogPost = {
 
 export const BLOG_POSTS = [
   {
+    slug: "kitchen-remodel-stuart-permits-materials",
+    title: "A Kitchen Remodel in Stuart: Permits and Planning",
+    description:
+      "A plain-English guide to Stuart kitchen remodel permits, covering city versus county review, the 2026 exemption, and material picks for coastal homes.",
+    category: "Permits",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    intro:
+      "Stuart is a small city with a split identity: part of it sits inside official city limits, and a lot of homes with a Stuart mailing address actually sit in unincorporated Martin County. That distinction matters the moment you plan a kitchen remodel, because it decides which building department reviews your permit, and new state rules taking effect in 2026 add another layer worth understanding before you sign a contract.",
+    sections: [
+      {
+        heading: "Stuart kitchens are not all the same kitchen",
+        paragraphs: [
+          "A downtown Stuart cottage near the historic district, a riverfront home along the St. Lucie, and a kitchen in one of the golf communities west of town can all carry a Stuart address, yet they come with different structural quirks, different flood-zone exposure, and sometimes different permitting authorities altogether. The cottages tend to have smaller original footprints and older wiring and plumbing that a remodel often has to update along the way. Riverfront and waterway lots frequently sit in flood zones that bring additional review into play, regardless of which office handles the permit. Golf-community kitchens are more likely to be newer construction, with layouts that are easier to update cosmetically without triggering a structural or systems change.",
+          "None of that changes the basic permit question, but it does change how much of your project is cosmetic versus how much touches the systems that require a licensed trade and a permit. Before any of that gets decided, you need to know who is reviewing the application.",
+        ],
+      },
+      {
+        heading: "City of Stuart or Martin County: how to tell which office reviews your permit",
+        paragraphs: [
+          "The City of Stuart's Building Division receives building permit applications for structures located inside the city and checks construction plans against the Florida Building Code. That part is straightforward for homes clearly inside city limits.",
+          "The catch is that a Stuart mailing address does not automatically mean a Stuart address is in the city. A meaningful number of homes with 'Stuart, FL' on their mail actually sit in unincorporated Martin County, where Martin County's own Building Department handles the permit instead. Martin County lists kitchen and bathroom remodels among the project types that typically require a permit, while minor repairs that do not touch structure, egress, or utility systems can sometimes be approved without one.",
+          "Because the two offices apply the same base code but are still separate reviewing authorities with their own submittal processes, the only reliable way to know which one applies to your house is to check your parcel's jurisdiction before you or your contractor submits anything. A contractor who has worked in Stuart before should be able to tell you this quickly, but it is worth confirming yourself rather than assuming your street name settles it.",
+        ],
+      },
+      {
+        heading: "What Florida's 2026 small-project exemption does and doesn't cover",
+        paragraphs: [
+          "Florida's HB 803 amended section 553.79 of the Florida Statutes to create an exemption from building permits for certain small, qualifying owner-side work. It is a real change, but it is narrower than it sounds from a headline.",
+          "Two limits matter most for a kitchen project. First, the exemption requires a written request submitted to the local enforcement agency, meaning it is not automatic just because a project falls under a dollar threshold. Second, it does not apply to electrical, plumbing, mechanical, or gas work, which covers most of what makes a kitchen remodel a kitchen remodel. A new countertop and cabinet fronts might qualify as cosmetic work that was already permit-free under prior practice in many cases. A relocated sink, a new circuit for an island, or a disposal line almost certainly still needs a permit and a licensed trade, exemption or not.",
+          "Riverfront and other flood-zone lots in Stuart add another wrinkle, since flood-zone construction typically carries its own review requirements that sit outside this exemption regardless of project cost. If your kitchen sits on a waterway lot, do not assume the small-project exemption applies until your building department confirms it in writing.",
+        ],
+      },
+      {
+        heading: "How permit review shapes a realistic timeline",
+        paragraphs: [
+          "Once a kitchen remodel involves a permit, the calendar has two separate clocks running: the construction schedule and the plan review schedule, and they do not always move at the same pace. Plan review and inspection scheduling add time on the front and back end of a project that a purely cosmetic refresh would not need, and that time can vary depending on which office is reviewing the application and how busy it is.",
+          "A realistic approach is to build in a buffer for review and inspections rather than counting only the days a crew is physically working in your kitchen. Asking your contractor to walk through which inspections your specific scope will require, and roughly how those have run on recent Stuart-area projects, gives you a more honest timeline than a generic quote that only counts labor days.",
+        ],
+      },
+      {
+        heading: "Materials that hold up near the water",
+        paragraphs: [
+          "Stuart's humidity and salt air are a factor for anyone close to the St. Lucie River or the coast, and they affect material choice more than most homeowners expect. Solid wood cabinet boxes can be more sensitive to humidity swings than moisture-resistant engineered options, so it is worth asking about core material and finish, not just door style, especially for cabinets near windows or exterior walls.",
+          "Countertop and backsplash materials vary in how they tolerate moisture and salt exposure, and hardware finishes can corrode faster in coastal air than inland. None of this means avoiding natural materials altogether, but it does mean treating humidity and salt exposure as a real design input, not an afterthought, and asking your contractor to hedge material recommendations with the honest range of how each option tends to perform in a coastal environment rather than a flat promise either way.",
+        ],
+      },
+      {
+        heading: "Questions worth asking before you sign",
+        paragraphs: [
+          "Ask directly which building department, city or county, will review your permit, and ask your contractor to confirm that in writing rather than assume. Ask whether your scope as planned requires electrical, plumbing, or structural work, since that determines whether the small-project exemption could apply at all.",
+          "Ask how the contractor accounts for plan review and inspection time in the schedule they hand you, and ask what happens to that schedule if a flood-zone review or additional document request comes back from the building department. A contractor who answers these plainly, instead of waving them off, is one who has actually done this work in Stuart before.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "budget-kitchen-remodel-permits-west-palm-beach",
     title: "What a Budget Kitchen Remodel Can Really Include",
     description:
