@@ -33,6 +33,62 @@ export type BlogPost = {
 
 export const BLOG_POSTS = [
   {
+    slug: "renovate-or-buy-palm-beach-gardens",
+    title: "Should You Renovate or Buy in Palm Beach Gardens?",
+    description:
+      "A Palm Beach Gardens guide to weighing a renovation against buying a different home, including the flood-zone substantial improvement rule to know first.",
+    category: "Planning",
+    publishedAt: "2027-01-01",
+    updatedAt: "2027-01-01",
+    intro:
+      "Homeowners in Palm Beach Gardens ask us this almost as often as they ask about cabinet finishes: does it make more sense to renovate the house we already own, or sell it and buy something closer to what we actually want. The honest answer depends on numbers most online calculators never show you, including one flood-zone rule that can quietly change what a renovation is allowed to cost.",
+    sections: [
+      {
+        heading: "Why this decision looks different in Palm Beach Gardens right now",
+        paragraphs: [
+          "Zillow's October 2026 data put the average Palm Beach Gardens home value at 703,918 dollars, up 5.1 percent year over year, with homes going to pending in around 36 days. That pace matters on both sides of this decision. A fast market means a renovated house tends to hold its added value reasonably well if you sell later, but it also means a comparable move-in-ready home is not sitting around waiting for you to decide. Inventory you like today may be under contract before you finish comparing contractor quotes.",
+          "That combination, rising values and quick turnover, is exactly why so many Palm Beach Gardens owners end up running the renovate-versus-buy math seriously instead of treating it as a hypothetical. The math itself is fairly standard. What is not standard, and what most general advice columns skip entirely, is a rule specific to flood zones in this part of Florida.",
+        ],
+      },
+      {
+        heading: "The flood-zone rule that changes the math",
+        paragraphs: [
+          "Older homes in flood-prone areas of Palm Beach County can be subject to what is generally known as the substantial improvement rule. In plain terms, if the cost of your renovation reaches a certain percentage of the home's market value, the project can be reclassified from a simple remodel into a substantial improvement, and that reclassification can require the whole structure to be brought up to current flood elevation and construction standards, not just the room you intended to update.",
+          "This is not something you want to estimate from a blog post, including this one. The determination of whether your home sits in a flood zone, what the applicable threshold is, and how your specific project is valued against your home's market value all come from your local building department, not from a contractor's guess or a national renovation calculator. If your Palm Beach Gardens home is older and sits anywhere near a canal, lake frontage, or low-lying lot, this is the first phone call to make before you price out a kitchen or a full addition, not the last.",
+          "The reason this matters for the renovate-versus-buy decision is straightforward. A renovation budget that looked reasonable on paper can change substantially if it crosses that threshold, because you are no longer budgeting for a kitchen or bathroom, you are budgeting for a kitchen or bathroom plus elevation or structural work the rule requires. That is a cost a house-hunting spreadsheet never has to account for.",
+        ],
+      },
+      {
+        heading: "What a renovation can realistically add without crossing that line",
+        paragraphs: [
+          "Plenty of older Palm Beach Gardens homes have real room to improve without approaching a substantial improvement threshold. Opening a closed-off kitchen into a living area, replacing worn cabinetry and countertops, reworking a cramped bathroom layout, and updating aging electrical or plumbing systems are all projects that can meaningfully change how a house lives day to day, and they often fall well under the cost levels that would trigger additional flood-zone requirements.",
+          "The honest scoping conversation is less about what you want and more about what the house can absorb. A contractor who has worked in this area can usually tell you early, before design work goes very far, whether your wish list is likely to stay in cosmetic-and-systems territory or start edging toward structural changes that add cost and complexity. That early read is worth more than any national average you will find searching renovation costs online, because it is specific to your lot, your flood zone status, and your home's current value, not a generic number pulled from a different market.",
+        ],
+      },
+      {
+        heading: "What buying instead actually costs beyond the sale price",
+        paragraphs: [
+          "A comparable home's list price is only part of what buying costs. Closing costs, moving expenses, and the inspection and negotiation process all add time and money that do not show up in the headline number. On top of that, a move-in-ready home rarely matches your taste exactly, so many buyers end up doing a smaller round of cosmetic updates anyway, paint, fixtures, sometimes a kitchen refresh, which narrows the gap between buying and renovating more than people expect going in.",
+          "None of that means buying is the wrong call. It means the fair comparison is not your current renovation estimate against a listing price. It is your renovation estimate against a listing price plus realistic redesign-to-taste costs plus the transaction costs of selling your current home and buying another.",
+        ],
+      },
+      {
+        heading: "A simple way to run the numbers before you commit",
+        paragraphs: [
+          "Start with your home's current market value and confirm its flood zone status with the county or city building department. Then get a real renovation scope and number from a contractor, not a rough per-square-foot guess, so you know whether your project sits comfortably below any substantial improvement threshold or bumps up against it. Separately, price out two or three comparable homes in Palm Beach Gardens that fit what you actually want, and add a reasonable estimate for closing costs, moving, and any redesign work you would likely do anyway.",
+          "Comparing those two total numbers, not the renovation cost against the sale price alone, is what actually tells you which path makes sense for your situation.",
+        ],
+      },
+      {
+        heading: "When to call a remodeler before you call a realtor",
+        paragraphs: [
+          "If your home is older, sits near water, or you simply are not sure what your renovation would realistically cost, it is worth getting a contractor's scope and budget range before you list the house or start touring new construction. That number is the missing half of the comparison, and it is the half most renovate-versus-buy articles cannot give you because it depends entirely on your specific house, lot, and flood zone, not on national averages.",
+          "Once you have a real renovation number next to a real buying number, the decision usually becomes a lot clearer than it felt at the start.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "kitchen-remodel-stuart-permits-materials",
     title: "A Kitchen Remodel in Stuart: Permits and Planning",
     description:
